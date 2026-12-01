@@ -1,0 +1,133 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-ui: 'Segoe UI', system-ui, -apple-system, 'Noto Sans SC', 'Microsoft YaHei', sans-serif;
+  --font-hanzi: 'Noto Serif SC', 'Source Han Serif SC', 'Songti SC', 'SimSun', serif;
+
+  --color-paper: #faf8f3;
+  --color-surface: #ffffff;
+  --color-raise: #f3efe6;
+  --color-sunk: #efeae0;
+
+  --color-line: #e6e0d3;
+  --color-line-strong: #d3cbb9;
+
+  --color-ink: #1f1d19;
+  --color-ink2: #5f5a50;
+  --color-ink3: #8d8677;
+
+  --color-seal: #a6402e;
+  --color-seal-soft: #f7e8e3;
+  --color-seal-deep: #8a3123;
+
+  --color-jade: #2e6b4f;
+  --color-jade-soft: #e4eee7;
+  --color-ochre: #8a6528;
+  --color-ochre-soft: #f4ecdb;
+  --color-slate: #46586b;
+  --color-slate-soft: #e7ebf0;
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-ui);
+    font-size: 15px;
+    line-height: 1.55;
+    font-feature-settings: 'kern' 1;
+  }
+
+  ::selection {
+    background-color: #eed7d0;
+    color: var(--color-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-seal);
+    outline-offset: 2px;
+    border-radius: 3px;
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-line-strong) transparent;
+  }
+
+  *::-webkit-scrollbar {
+    width: 11px;
+    height: 11px;
+  }
+
+  *::-webkit-scrollbar-thumb {
+    background-color: #d9d1c1;
+    border-radius: 6px;
+    border: 3px solid transparent;
+    background-clip: content-box;
+  }
+
+  *::-webkit-scrollbar-thumb:hover {
+    background-color: #c4bba6;
+  }
+
+  input,
+  button,
+  textarea {
+    font: inherit;
+    color: inherit;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+  }
+}
+
+@utility tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* 卡片内容切换时的一次轻推进，避免生硬跳变 */
+@keyframes card-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@utility card-in {
+  animation: card-in 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@utility fade-in {
+  animation: fade-in 160ms ease-out;
+}
+
+/* 汉字展示区：笔画要清楚，字距略微放开 */
+@utility hanzi {
+  font-family: var(--font-hanzi);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+}
