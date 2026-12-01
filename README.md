@@ -2,6 +2,8 @@
 
 平时写不出来的字，收进来，配一个词语当提示，每天在纸上默写一遍。写不出来的当场重学，直到全部写对。复习按间隔重复安排。
 
+在线版：https://ndhnzr6r.github.io/shizi/
+
 ## 怎么用
 
 1. 在「字库」里添加写不出来的字。每个字配一个包含它的词语，拼音自动生成，多音字可以手动改。
@@ -46,6 +48,10 @@ pnpm build
 ```bash
 pnpm test
 ```
+
+## 部署
+
+推到 `main` 分支后，GitHub Actions 会跑测试、打包，再把 `dist/` 发布到 `gh-pages` 分支，GitHub Pages 从那里提供页面。构建产物按 `/shizi/` 子路径输出，改仓库名时同步改 `vite.config.ts` 里的 `base`。
 
 ## 数据
 
