@@ -18,7 +18,7 @@ export default function Sidebar({ view }: { view: View }) {
   return (
     <aside className="flex w-[212px] shrink-0 flex-col border-r border-line bg-raise">
       <div className="px-5 pt-6 pb-7">
-        <div className="hanzi text-[19px] leading-none text-ink">汉字默写</div>
+        <div className="hanzi text-[22px] leading-none text-ink">拾字</div>
         <div className="mt-2 text-[11px] tracking-wide text-ink3">每天 4:00 换一天</div>
       </div>
 

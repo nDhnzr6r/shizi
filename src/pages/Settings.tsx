@@ -25,7 +25,7 @@ export default function Settings() {
     const url = URL.createObjectURL(blob)
     const a = document.createElement('a')
     a.href = url
-    a.download = `汉字默写-${todayKey()}.json`
+    a.download = `拾字-${todayKey()}.json`
     a.click()
     URL.revokeObjectURL(url)
     setNote(`已导出 ${cards.length} 个字`)
